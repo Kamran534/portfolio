@@ -1,0 +1,39 @@
+.chat-root { padding: 40px 16px 60px; background: rgba(2, 9, 49, 0.534); color: #dff3ff; scroll-margin-top: 90px; }
+.chat-container { max-width: 900px; margin: 0 auto; }
+.chat-header { text-align: center; margin-bottom: 14px; }
+.chat-title { font-size: clamp(26px, 4vw, 36px); margin: 0 0 6px; letter-spacing: 1px; text-transform: uppercase; }
+.chat-subtitle { margin: 0; color: #9aa3b2; }
+.chat-panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.10); border-radius: 14px; padding: 12px; display: grid; gap: 10px; }
+.chat-messages { height: 320px; overflow: auto; display: grid; gap: 8px; padding-right: 4px; }
+.chat-msg { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
+.chat-msg.user { justify-self: end; background: rgba(108,80,255,0.18); border-color: rgba(108,80,255,0.35); }
+.chat-input { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.chat-input input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #dff3ff; padding: 10px 12px; }
+
+/* Floating widget */
+.chat-fab { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 56px; height: 56px; padding: 0; border-radius: 999px; background: linear-gradient(180deg, rgba(108,80,255,0.28), rgba(108,80,255,0.12)); border: 1px solid rgba(108,80,255,0.55); color: #dff3ff; cursor: pointer; box-shadow: 0 12px 26px rgba(0,0,0,0.35); display: inline-flex; align-items: center; justify-content: center; }
+.chat-fab.is-open { background: rgba(239,68,68,0.25); border-color: rgba(239,68,68,0.55); }
+.chat-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: grid; place-items: end; z-index: 59; padding: 16px; }
+.chat-window { width: min(100%, 460px); background: rgba(2, 9, 49, 0.92); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,0.55); backdrop-filter: blur(6px); }
+.chat-window-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.12); }
+.chat-window-title { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.4px; }
+.chat-window-title .dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.7); }
+.chat-close { background: transparent; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; color: #dff3ff; padding: 2px 8px; cursor: pointer; }
+.chat-window-body { max-height: 70vh; overflow: auto; }
+
+/* Modern widget layout */
+.chat-window-body--widget { height: 70vh; display: grid; grid-template-rows: 1fr auto; }
+.chat-widget { position: relative; min-height: 0; display: contents; }
+.chat-thread { overflow: auto; padding: 12px; display: grid; gap: 10px; align-content: start; }
+.chat-bubble { max-width: 85%; padding: 10px 12px; border-radius: 14px; line-height: 1.45; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e9f2ff; }
+.chat-bubble.user { justify-self: end; background: rgba(108,80,255,0.18); border-color: rgba(108,80,255,0.35); }
+.chat-bubble.assistant { justify-self: start; }
+.chat-composer { position: sticky; bottom: 0; background: rgba(2, 9, 49, 0.92); padding: 10px; border-top: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.chat-composer input { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; color: #dff3ff; padding: 12px 14px; outline: none; }
+.chat-send { background: linear-gradient(180deg, rgba(108,80,255,0.6), rgba(108,80,255,0.3)); color: #fff; border: 1px solid rgba(108,80,255,0.7); border-radius: 12px; padding: 0 14px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.chat-send:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* Thin scrollbars */
+.chat-thread::-webkit-scrollbar, .chat-messages::-webkit-scrollbar { width: 8px; height: 8px; }
+.chat-thread::-webkit-scrollbar-thumb, .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+

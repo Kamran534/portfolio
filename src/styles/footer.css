@@ -1,0 +1,60 @@
+/* Footer */
+.site-footer {
+  /* margin-top: 40px; */
+  padding: 24px 16px 32px;
+  background: rgba(2, 9, 49, 0.534);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* separator line removed for footer */
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-copy { margin: 0; color: #a8b3c5; }
+
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #dff3ff;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, color 160ms ease;
+}
+.social-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.10);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28), 0 0 0 2px rgba(108,80,255,0.25);
+}
+.social-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(108,80,255,0.45);
+}
+
+/* Brand hover accents */
+.footer-social .social-btn[aria-label="LinkedIn"]:hover { color: #0A66C2; box-shadow: 0 8px 24px rgba(10,102,194,0.25), 0 0 0 2px rgba(10,102,194,0.35); }
+.footer-social .social-btn[aria-label="GitHub"]:hover { color: #ffffff; box-shadow: 0 8px 24px rgba(255,255,255,0.1), 0 0 0 2px rgba(255,255,255,0.15); }
+.footer-social .social-btn[aria-label="Instagram"]:hover { color: #e1306c; box-shadow: 0 8px 24px rgba(225,48,108,0.25), 0 0 0 2px rgba(225,48,108,0.35); }
+
+@media (max-width: 640px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+
