@@ -56,6 +56,7 @@ const iconFor = (name: string) => {
   if (n.includes('testing') || n.includes('jest')) return <Box size={18} aria-hidden="true" />
   if (n.includes('documentation')) return <FileCode size={18} aria-hidden="true" />
   if (n.includes('communication')) return <PanelsTopLeft size={18} aria-hidden="true" />
+  if (n.includes('clerk')) return <Cloud size={18} aria-hidden="true" />
   return <FileCode size={18} aria-hidden="true" />
 }
 
@@ -116,6 +117,7 @@ export default function Skills() {
     //   { name: 'Testing (Jest)', level: 68, logo: 'JT' },
       { name: 'Documentation', level: 80, logo: 'Doc' },
       { name: 'Communication', level: 90, logo: '💬' },
+      { name: 'Clerk (Auth & Billing)', level: 85, logo: 'CL' },
     ]
   }), [])
 
@@ -150,7 +152,8 @@ export default function Skills() {
             const topSet = new Set([
               'JavaScript','Next.js','RTK Query','shadcn/ui','Tailwind CSS',
               'NestJS','PostgreSQL','Prisma','Neon','Supabase',
-              'Git & GitHub', "Docker & Docker Hub",'Docker Model Runner','LeetCode'
+              'Git & GitHub', "Docker & Docker Hub",'Docker Model Runner','LeetCode',
+              'Clerk (Auth & Billing)'
             ])
             const isTop = topSet.has(s.name)
             return (

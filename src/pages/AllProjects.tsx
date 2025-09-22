@@ -6,15 +6,15 @@ import Footer from '../components/Footer'
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState<string>('All')
 
-  const tabs = useMemo(() => ['All', 'AI', 'Web App', 'NPM Package', 'Express App'], [])
+  const tabs = useMemo(() => ['All', 'AI', 'Web App', 'Open Source', 'Express App'], [])
 
-  const groupForProject = (p: (typeof projects)[number]): 'AI' | 'Web App' | 'NPM Package' | 'Express App' => {
+  const groupForProject = (p: (typeof projects)[number]): 'AI' | 'Web App' | 'Open Source' | 'Express App' => {
     const category = p.category.toLowerCase()
     const tags = (p.tags ?? []).map(t => t.toLowerCase())
     if (category.includes('ai') || category.includes('computer vision') || tags.includes('pytorch') || tags.includes('tensorflow')) return 'AI'
     if (category.includes('backend') || category.includes('api') || tags.includes('express')) return 'Express App'
     if (category.includes('web') || category.includes('dashboard') || category.includes('commerce')) return 'Web App'
-    if (category.includes('npm') || tags.includes('npm') || tags.includes('package')) return 'NPM Package'
+    if (category.includes('open source') || category.includes('npm') || tags.includes('npm') || tags.includes('package') || tags.includes('open source')) return 'Open Source'
     return 'Web App'
   }
 

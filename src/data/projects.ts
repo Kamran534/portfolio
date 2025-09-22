@@ -3,6 +3,9 @@ import weatherAppImg from '../assets/projects/weather app.png'
 import socialDashboardImg from '../assets/projects/social media dashboard.png'
 import taskManagerImg from '../assets/projects/task manager app.png'
 import ecommerceImg from '../assets/projects/ecommerce.png'
+import leetcode_package from '../assets/projects/leetcode profile package.png'
+import genioAIImg from '../assets/projects/geniAI.png'
+import videoToTextImg from '../assets/projects/video to text generator.png'
 
 export type Project = {
   id: string
@@ -16,6 +19,27 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'video-to-text',
+    title: 'Video to Text Generator',
+    category: 'CLI / Docker / AI',
+    image: videoToTextImg,
+    description:
+      'A Docker-based solution for converting video files to text using OpenAI\'s Whisper model. Features containerized environment, high-quality speech recognition, and progress tracking.',
+    tags: ['Docker', 'OpenAI Whisper', 'CLI', 'Python', 'FFmpeg'],
+    codeUrl: 'https://github.com/Kamran534/video_to_text_generator'
+  },
+  {
+    id: 'genio',
+    title: 'GenioAI - AI Tools Platform',
+    category: 'Web App / AI Platform',
+    image: genioAIImg,
+    description:
+      'A modern, responsive landing page for an AI tools platform built with React, TypeScript, and Vite. Features AI-powered tools showcase, pricing plans, testimonials, and newsletter subscription.',
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Responsive Design'],
+    liveUrl: 'https://genio-ai-pi.vercel.app/',
+    codeUrl: 'https://github.com/Kamran534/genioAI'
+  },
   {
     id: 'p0',
     title: 'AI Powered Deepfake Detection System',
@@ -70,6 +94,18 @@ export const projects: Project[] = [
     tags: ['Next.js', 'Stripe', 'Prisma', 'PostgreSQL', 'Tailwind'],
     liveUrl: '#',
     codeUrl: '#'
+  }
+  ,
+  {
+    id: 'p5',
+    title: 'LeetCode User API (NPM + CLI)',
+    category: 'Open Source / NPM Package',
+    image: leetcode_package,
+    description:
+      'Node.js package and CLI to fetch LeetCode user profiles: ranking, reputation, solved counts, and avatar — with simple API and robust error handling.',
+    tags: ['npm', 'package', 'cli', 'open source', 'Node.js'],
+    liveUrl: 'https://www.npmjs.com/package/leetcode-user-api',
+    codeUrl: 'https://github.com/Kamran534/leetcode_profile_api'
   }
 ]
 
