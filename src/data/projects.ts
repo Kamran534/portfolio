@@ -1,11 +1,11 @@
-import deepfakeImg from '../assets/projects/deepfake detection system.png'
-import weatherAppImg from '../assets/projects/weather app.png'
-import socialDashboardImg from '../assets/projects/social media dashboard.png'
-import taskManagerImg from '../assets/projects/task manager app.png'
+import deepfakeImg from '../assets/projects/deepfake-detection.png'
+import weatherAppImg from '../assets/projects/weather-app.png'
+import socialDashboardImg from '../assets/projects/social-dashboard.png'
+import taskManagerImg from '../assets/projects/task-manager.png'
 import ecommerceImg from '../assets/projects/ecommerce.png'
-import leetcode_package from '../assets/projects/leetcode profile package.png'
-import genioAIImg from '../assets/projects/geniAI.png'
-import videoToTextImg from '../assets/projects/video to text generator.png'
+import leetcodePackageImg from '../assets/projects/leetcode-package.png'
+import genioAIImg from '../assets/projects/genio-ai.png'
+import videoToTextImg from '../assets/projects/video-to-text.png'
 
 export type Project = {
   id: string
@@ -16,6 +16,7 @@ export type Project = {
   tags?: string[]
   liveUrl?: string
   codeUrl?: string
+  downloadUrl?: string
 }
 
 export const projects: Project[] = [
@@ -27,7 +28,8 @@ export const projects: Project[] = [
     description:
       'A Docker-based solution for converting video files to text using OpenAI\'s Whisper model. Features containerized environment, high-quality speech recognition, and progress tracking.',
     tags: ['Docker', 'OpenAI Whisper', 'CLI', 'Python', 'FFmpeg'],
-    codeUrl: 'https://github.com/Kamran534/video_to_text_generator'
+    codeUrl: 'https://github.com/Kamran534/video_to_text_generator',
+    downloadUrl: 'https://github.com/Kamran534/video_to_text_generator/archive/refs/heads/main.zip'
   },
   {
     id: 'genio',
@@ -47,9 +49,7 @@ export const projects: Project[] = [
     image: deepfakeImg,
     description:
       'End-to-end system to detect manipulated audio/video using CNN-based spatial cues and spectrogram analysis for audio. Includes model training, inference API, and web dashboard.',
-    tags: ['PyTorch', 'TensorFlow', 'OpenCV', 'Spectrograms', 'RestAPI', 'React'],
-    liveUrl: '#',
-    codeUrl: '#'
+    tags: ['PyTorch', 'TensorFlow', 'OpenCV', 'Spectrograms', 'RestAPI', 'React']
   },
   {
     id: 'p1',
@@ -58,9 +58,7 @@ export const projects: Project[] = [
     image: weatherAppImg,
     description:
       'Real-time forecasts dashboard with hourly and 7-day outlook, animated weather states, and location search. Built for clarity and quick scanning on desktop and mobile.',
-    tags: ['React', 'TypeScript', 'REST API', 'Charts', 'Responsive UI'],
-    liveUrl: '#',
-    codeUrl: '#'
+    tags: ['React', 'TypeScript', 'REST API', 'Charts', 'Responsive UI']
   },
   {
     id: 'p2',
@@ -69,9 +67,7 @@ export const projects: Project[] = [
     image: socialDashboardImg,
     description:
       'Unified analytics for engagement, impressions, and follower growth across platforms. Includes time range filters, comparison views, and exportable reports.',
-    tags: ['React', 'Recharts', 'Node API', 'JWT Auth', 'Export CSV'],
-    liveUrl: '#',
-    codeUrl: '#'
+    tags: ['React', 'Recharts', 'Node API', 'JWT Auth', 'Export CSV']
   },
   {
     id: 'p3',
@@ -80,9 +76,7 @@ export const projects: Project[] = [
     image: taskManagerImg,
     description:
       'Workflow engine with projects, tasks, assignees, and activity logs. Offers webhooks, role-based access, and rate-limited endpoints with OpenAPI docs.',
-    tags: ['Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'RBAC', 'OpenAPI'],
-    liveUrl: '#',
-    codeUrl: '#'
+    tags: ['Express', 'TypeScript', 'PostgreSQL', 'Prisma', 'RBAC', 'OpenAPI']
   },
   {
     id: 'p4',
@@ -91,16 +85,13 @@ export const projects: Project[] = [
     image: ecommerceImg,
     description:
       'Headless storefront with product discovery, cart, checkout, and admin. Optimized for Core Web Vitals with server-side rendering and image CDN.',
-    tags: ['Next.js', 'Stripe', 'Prisma', 'PostgreSQL', 'Tailwind'],
-    liveUrl: '#',
-    codeUrl: '#'
-  }
-  ,
+    tags: ['Next.js', 'Stripe', 'Prisma', 'PostgreSQL', 'Tailwind']
+  },
   {
     id: 'p5',
     title: 'LeetCode User API (NPM + CLI)',
     category: 'Open Source / NPM Package',
-    image: leetcode_package,
+    image: leetcodePackageImg,
     description:
       'Node.js package and CLI to fetch LeetCode user profiles: ranking, reputation, solved counts, and avatar — with simple API and robust error handling.',
     tags: ['npm', 'package', 'cli', 'open source', 'Node.js'],
@@ -108,5 +99,3 @@ export const projects: Project[] = [
     codeUrl: 'https://github.com/Kamran534/leetcode_profile_api'
   }
 ]
-
-

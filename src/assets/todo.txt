@@ -1,5 +1,0 @@
-1. Landing Page with detailed section.
-2. Splash Screen with amazing loading animations.
-3. Blog Page.
-4. For Each Project a detailed page. 
-5. Chat bot for user's about me.

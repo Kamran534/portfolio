@@ -12,7 +12,13 @@ dist
 dist-ssr
 *.local
 
-.ini
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Windows folder settings
+desktop.ini
 
 # Editor directories and files
 .vscode/*

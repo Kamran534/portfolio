@@ -12,7 +12,7 @@ import './styles/skills.css'
 import './styles/contact.css'
 import './styles/chat.css'
 import App, { AllProjects } from './App.tsx'
-import myPic from './assets/mockup/my pic.jpg'
+import myPic from './assets/profile/portrait.jpg'
 
 function setCircularFavicon(src: string) {
   const image = new Image()

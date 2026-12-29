@@ -1,4 +1,4 @@
-import portrait from '../assets/mockup/my pic.jpg'
+import portrait from '../assets/profile/portrait.jpg'
 
 export default function About() {
   return (
@@ -17,7 +17,6 @@ export default function About() {
           </p>
           <div className="about-actions">
             <a href="#contact" className="btn btn-gradient about-btn">Hire Me</a>
-            <a href="#resume" className="btn about-btn ghost">Resume</a>
           </div>
         </div>
       </div>

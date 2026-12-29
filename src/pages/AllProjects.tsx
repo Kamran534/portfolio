@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { projects } from '../data/projects'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
+import ProjectLinks from '../components/ProjectLinks'
 
 export default function AllProjects() {
   const [activeFilter, setActiveFilter] = useState<string>('All')
@@ -85,10 +86,7 @@ export default function AllProjects() {
                     ))}
                   </ul>
                 )}
-                <div className="project-actions">
-                  <a href={p.liveUrl ?? '#'} className="btn btn-gradient btn-sm btn-glow" target="_blank" rel="noreferrer" aria-disabled={!p.liveUrl} onClick={(e) => { if (!p.liveUrl) e.preventDefault() }}>Live</a>
-                  <a href={p.codeUrl ?? '#'} className="btn btn-outline btn-sm btn-glow-green" target="_blank" rel="noreferrer" aria-disabled={!p.codeUrl} onClick={(e) => { if (!p.codeUrl) e.preventDefault() }}>GitHub</a>
-                </div>
+                <ProjectLinks project={p} />
               </div>
             </article>
           ))}

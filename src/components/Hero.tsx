@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import mockup from '../assets/mockup/mockup.png'
+import mockup from '../assets/hero/developer.png'
 
 export default function Hero() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -17,7 +17,7 @@ export default function Hero() {
   const closeMenu = () => setIsMenuOpen(false)
 
   return (
-    <div className="hero-root">
+    <div id="home" className="hero-root">
       <header className={`nav${isScrolled ? ' scrolled' : ''}${isMenuOpen ? ' open' : ''}`}>
         <div className="logo">Kamran</div>
 
@@ -55,7 +55,7 @@ export default function Hero() {
               <span>Developer</span>
             </h1>
             <div className="cta-row">
-              <a href="#projects" className="btn btn-gradient lg">Previous Projects</a>
+              <a href="#portfolio" className="btn btn-gradient lg">Previous Projects</a>
             </div>
           </div>
 

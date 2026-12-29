@@ -31,7 +31,7 @@ export default function ChatWidget() {
               <button className="chat-close" onClick={() => setOpen(false)} aria-label="Close">×</button>
             </div>
             <div className="chat-window-body chat-window-body--widget">
-              <Chatbot variant="widget" />
+              <Chatbot />
             </div>
           </div>
         </div>

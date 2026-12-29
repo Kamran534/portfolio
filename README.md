@@ -1,102 +1,90 @@
-# Kamran’s Portfolio (React + TypeScript + Vite)
+![Kamran: full stack software developer. Projects, experience, skills and a chat assistant.](docs/images/banner.png)
 
-A modern, fast personal portfolio featuring projects, experience, skills, and a built‑in AI chat assistant. Built with React 19, TypeScript, and Vite.
+<div align="center">
+
+![React 19](https://img.shields.io/badge/React-19-3E7BFA)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3E7BFA)
+![Vite 7](https://img.shields.io/badge/Vite-7-3E7BFA)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-3E7BFA)
+![Gemini chat](https://img.shields.io/badge/chat-Gemini-3E7BFA)
+
+[Live site](https://portfolio-three-hazel-39.vercel.app) · [Features](#features) · [Screens](#screens) · [Run it](#run-it) · [Code](#code) · [Deploy](#deploy)
+
+</div>
+
+The first portfolio site of Muhammad Kamran, a full stack developer in Lahore. One page covers projects, experience,
+skills and contact, and a chat assistant answers questions about him.
 
 ## Features
-- **Hero, About, Portfolio, Experience, Skills, Contact** sections
-- **AI Chat Assistant** using Gemini with a floating chat widget and modern chat UI
-- **Responsive** design and accessible semantics/ARIA
-- **Routing** via `react-router-dom` (for additional pages like all projects)
-- Clean component structure and modular CSS
 
-## Tech Stack
-- **Frontend**: React 19, TypeScript, Vite
-- **UI**: CSS modules (plain CSS), `lucide-react` icons
-- **3D (optional)**: `three`, `@react-three/fiber`, `@react-three/drei`
-- **AI**: `@google/generative-ai` (Gemini)
+- **Project deck.** Pick a card to read about the project. Buttons appear only for links the project really has.
+- **All projects.** A second page with filters for AI, web apps, open source and Express apps.
+- **Chat assistant.** Answers questions about Kamran and this site. Its Gemini key stays on the server.
+- **Contact form.** Opens the visitor's own email app with the message filled in.
+- **Works on phones.** The menu folds away and every section fits a narrow screen.
 
-## Getting Started
-1. Clone and install dependencies
+## Screens
+
+| Home | Portfolio | All projects |
+|:---:|:---:|:---:|
+| <img src="docs/images/home.png" width="280" alt="Home page: Full Stack Software Developer beside an illustration of a developer with a laptop"> | <img src="docs/images/portfolio.png" width="280" alt="Portfolio section with a deck of project cards and the details of the chosen project"> | <img src="docs/images/projects.png" width="280" alt="All projects page with filter buttons above a grid of project cards"> |
+
+| About | Skills | Phone |
+|:---:|:---:|:---:|
+| <img src="docs/images/about.png" width="280" alt="About section with a portrait and a short introduction"> | <img src="docs/images/skills.png" width="280" alt="Skills section with tabs for frontend, backend, DevOps, problem solving and others"> | <img src="docs/images/phone.png" width="140" alt="Home page on a phone with a menu button"> |
+
+## Run it
+
+You need Node.js 22.12 or newer.
+
 ```bash
-git clone <repo-url>
+git clone https://github.com/Kamran534/portfolio.git
 cd portfolio
-pnpm install # or npm install / yarn
+npm install
+npm run dev
 ```
 
-2. Create environment file
-```bash
-cp .env.example .env
-# then set your Gemini key inside .env
-```
+On Windows you can double-click `scripts/start-windows.bat` instead.
 
-3. Run the dev server
-```bash
-pnpm dev # or npm run dev
-```
+The chat needs a Gemini key. Copy `.env.example` to `.env` and set it there. Everything else works without it.
 
-4. Build and preview
-```bash
-pnpm build && pnpm preview
-```
+| Setting | Needed | What it does |
+|---|---|---|
+| `GEMINI_API_KEY` | For the chat | Your key from Google AI Studio |
+| `GEMINI_MODEL` | No | Another Gemini model. The default is `gemini-flash-latest` |
 
-## Environment Variables
-- `VITE_GEMINI_API_KEY` (required): Google Generative AI API key used by the chat assistant.
+> [!WARNING]
+> Never name the key `VITE_GEMINI_API_KEY`. Vite puts every `VITE_` value into the public site, where anyone can read it.
 
-Create `.env` in the project root:
-```env
-VITE_GEMINI_API_KEY=your_gemini_api_key
-```
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs the site and the chat endpoint, with reload on save |
+| `npm run build` | Checks the types and builds the site into `dist/` |
+| `npm run preview` | Shows the built site, without the chat |
+| `npm test` | Runs the tests |
+| `npm run lint` | Runs ESLint |
 
-## Scripts
-- `dev`: start Vite dev server
-- `build`: type‑check and build for production
-- `preview`: preview the production build
-- `lint`: run ESLint
+## Code
 
-## Project Structure
 ```text
+api/chat.ts          Chat endpoint, runs on the server and holds the key
 src/
-  components/
-    Hero.tsx
-    About.tsx
-    Portfolio.tsx
-    Experience.tsx
-    Skills.tsx
-    Contact.tsx
-    Footer.tsx
-    Chatbot.tsx        # Chat logic and UI (page and widget variants)
-    ChatWidget.tsx     # Floating FAB + dialog window embedding Chatbot (widget)
-  pages/
-    AllProjects.tsx
-    SampleProjects.tsx
-  styles/
-    *.css              # Section styles + chat.css for widget
-  data/
-    projects.ts        # Portfolio project data
-  App.tsx              # Home composition
-  main.tsx             # React entry
+  components/        The page sections, the chat window and the project links
+  pages/             The All projects page
+  data/              Projects and contact details
+  lib/               Chat request and contact form helpers
+  styles/            One stylesheet per section
+  assets/            Pictures the site uses
+tests/               Tests for the chat endpoint
+docs/                Guides, screenshots and design references
+scripts/             Start file for Windows
 ```
 
-## Chat Assistant
-- Floating button opens a dialog with a modern chat layout.
-- Input composer is fixed at the bottom; messages auto‑scroll.
-- Chat answers only about Kamran and portfolio content.
+- [How it works](docs/architecture.md): pages, the chat and its limits
+- [Edit the content](docs/editing-content.md): projects, contact details, experience and skills
+- [Ideas](docs/ideas.md): what could come next
 
-If you fork this project, remember to set `VITE_GEMINI_API_KEY`.
+## Deploy
 
-## Deployment
-Works on Vercel, Netlify, or any static host.
-1. Set `VITE_GEMINI_API_KEY` in project env settings.
-2. Build command: `npm run build`
-3. Output directory: `dist`
-
-## Accessibility
-- Landmarks and labels for sections and dialog
-- Keyboard support for chat input (Enter to send)
-
-## Troubleshooting
-- Chat not responding: ensure `VITE_GEMINI_API_KEY` is set and valid.
-- Build errors about types: make sure you're on Node 18+ and dependencies are installed.
-
-## License
-This project is provided as‑is for personal portfolio use. Replace content and branding as needed.
+Vercel publishes the site from the `main` branch. `vercel.json` sends every page address to the app, so `/projects` opens
+directly. For the chat, add `GEMINI_API_KEY` under Settings, Environment Variables, then deploy again.

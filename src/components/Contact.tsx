@@ -1,16 +1,16 @@
 import { useState } from 'react'
+import { profile } from '../data/profile'
+import { contactMailto } from '../lib/contact'
 
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'sent'>('idle')
+  const [status, setStatus] = useState<'idle' | 'opened'>('idle')
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form)
-    // For now, simulate submit
-    console.log('Contact submit', Object.fromEntries(data.entries()))
-    setStatus('sent')
-    form.reset()
+    const data = new FormData(e.currentTarget)
+    const field = (name: string) => String(data.get(name) ?? '')
+    window.location.href = contactMailto(profile.email, { name: field('name'), email: field('email'), message: field('message') })
+    setStatus('opened')
   }
 
   return (
@@ -22,7 +22,7 @@ export default function Contact() {
         </header>
 
         <div className="contact-grid">
-          <form className="contact-form" onSubmit={onSubmit} noValidate>
+          <form className="contact-form" onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="name">Name</label>
               <input id="name" name="name" type="text" required placeholder="Your name" />
@@ -33,18 +33,18 @@ export default function Contact() {
             </div>
             <div className="field">
               <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" required placeholder="Tell me about your project" rows={4} />
+              <textarea id="message" name="message" required maxLength={1200} placeholder="Tell me about your project" rows={4} />
             </div>
             <button type="submit" className="btn btn-gradient send-btn">Send Message</button>
-            {status === 'sent' && <p className="form-note" role="status">Thanks! I will get back to you soon.</p>}
+            {status === 'opened' && <p className="form-note" role="status">Your email app should open with the message. Press send there, or write to {profile.email}.</p>}
           </form>
 
           <aside className="contact-info">
             <div className="info-card">
               <p className="info-title">Direct contact</p>
               <ul className="info-list">
-                <li><span className="badge">Phone</span> <a href="tel:+923411334989">+92 3411334989</a></li>
-                <li><span className="badge">Email</span> <a href="mailto:kamran534055@mail.com">kamran534055@mail.com</a></li>
+                <li><span className="badge">Phone</span> <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></li>
+                <li><span className="badge">Email</span> <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
               </ul>
             </div>
 
